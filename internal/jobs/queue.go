@@ -12,6 +12,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/keepdevops/cofiswarm-convert/internal/xdgpath"
 )
 
 type Job struct {
@@ -235,8 +237,5 @@ func resolveOutputDir() string {
 	if v := os.Getenv("COFISWARM_CONVERT_OUTPUT_DIR"); v != "" {
 		return v
 	}
-	if v := os.Getenv("COFISWARM_VAR_LIB"); v != "" {
-		return filepath.Join(v, "models", "MLX")
-	}
-	return filepath.Join("models", "MLX")
+	return xdgpath.State("models", "MLX")
 }
